@@ -171,11 +171,12 @@ AplikacijaRecepti/
 │   ├── vaja5/
 │   │   ├── diagram-primera-uporabe.png
 │   │   └── podrobni-opisi-neimplementiranih-funkcionalnosti.md
+│   ├── vaja6/
+│   │   └── user-stories.md
 │   ├── vaja7/
 │   │   └── UMLdiagram.png
-│   ├── vaja8/
-│   │   └── user-stories_v2.md
-│   └── user-stories.md
+│   └── vaja8/
+│       └── user-stories_v2.md
 ├── .gitignore
 └── README.md
 ```
@@ -524,7 +525,7 @@ Pri pisanju kode upoštevamo enotna pravila, da je projekt pregleden, razumljiv 
 
 Uporabniške zgodbe, kriteriji sprejemljivosti in podrobnosti implementacije za prijavo, vloge in shranjevanje receptov:
 
-[Uporabniške zgodbe – vaja 6](docs/user-stories.md)
+[Uporabniške zgodbe – vaja 6](docs/vaja6/user-stories.md)
 
 ## 11. Razredni diagram (vaja 7)
 
