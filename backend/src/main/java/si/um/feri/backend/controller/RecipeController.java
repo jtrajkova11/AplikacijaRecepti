@@ -1,8 +1,11 @@
 
 package si.um.feri.backend.controller;
 
+import si.um.feri.backend.model.AppUser;
 import si.um.feri.backend.model.Recipe;
 import si.um.feri.backend.repository.RecipeRepository;
+import si.um.feri.backend.service.AuthService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,14 +20,29 @@ import java.util.Optional;
 public class RecipeController {
 
     private final RecipeRepository recipeRepository;
+    private final AuthService authService;
 
-    public RecipeController(RecipeRepository recipeRepository) {
+    public RecipeController(
+            RecipeRepository recipeRepository,
+            AuthService authService) {
         this.recipeRepository = recipeRepository;
+        this.authService = authService;
     }
 
     @PostMapping
-    public ResponseEntity<Recipe> createRecipe(@RequestBody Recipe recipe) {
+    public ResponseEntity<Recipe> createRecipe(
+            @RequestHeader("Authorization") String authorization,
+            @RequestBody Recipe recipe) {
+
+        AppUser user = getUserFromAuthorization(authorization);
+
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        recipe.setUser(user);
         Recipe savedRecipe = recipeRepository.save(recipe);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(savedRecipe);
     }
 
@@ -47,7 +65,9 @@ public class RecipeController {
                 && !sortBy.equals("id")) {
             sortBy = "id";
         }
+
         final String sortField = sortBy;
+
         Sort.Direction sortDirection =
                 direction.equalsIgnoreCase("desc")
                         ? Sort.Direction.DESC
@@ -74,6 +94,7 @@ public class RecipeController {
     @GetMapping("/{id}")
     public ResponseEntity<Recipe> getRecipeById(@PathVariable Long id) {
         Optional<Recipe> recipe = recipeRepository.findById(id);
+
         return recipe.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -81,7 +102,14 @@ public class RecipeController {
     @PutMapping("/{id}")
     public ResponseEntity<Recipe> updateRecipe(
             @PathVariable Long id,
+            @RequestHeader("Authorization") String authorization,
             @RequestBody Recipe updatedRecipe) {
+
+        AppUser user = getUserFromAuthorization(authorization);
+
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
         Optional<Recipe> existingRecipe = recipeRepository.findById(id);
 
@@ -90,22 +118,67 @@ public class RecipeController {
         }
 
         Recipe recipe = existingRecipe.get();
+
+        if (recipe.getUser() == null
+                || !recipe.getUser().getId().equals(user.getId())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         recipe.setIme(updatedRecipe.getIme());
         recipe.setOpis(updatedRecipe.getOpis());
         recipe.setSestavine(updatedRecipe.getSestavine());
         recipe.setCasPriprave(updatedRecipe.getCasPriprave());
 
         Recipe savedRecipe = recipeRepository.save(recipe);
+
         return ResponseEntity.ok(savedRecipe);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteRecipe(@PathVariable Long id) {
-        if (!recipeRepository.existsById(id)) {
+    public ResponseEntity<Void> deleteRecipe(
+            @PathVariable Long id,
+            @RequestHeader("Authorization") String authorization) {
+
+        AppUser user = getUserFromAuthorization(authorization);
+
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        Optional<Recipe> existingRecipe = recipeRepository.findById(id);
+
+        if (existingRecipe.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
-        recipeRepository.deleteById(id);
+        Recipe recipe = existingRecipe.get();
+
+        boolean isAdmin = user.getRole() == AppUser.Role.ADMIN;
+
+        boolean isOwner = recipe.getUser() != null
+                && recipe.getUser().getId().equals(user.getId());
+
+        if (!isAdmin && !isOwner) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        recipeRepository.delete(recipe);
+
         return ResponseEntity.noContent().build();
+    }
+
+    private AppUser getUserFromAuthorization(String authorization) {
+
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            return null;
+        }
+
+        String token = authorization.substring(7);
+
+        try {
+            return authService.getUserFromValidToken(token);
+        } catch (RuntimeException exception) {
+            return null;
+        }
     }
 }

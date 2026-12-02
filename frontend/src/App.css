@@ -471,3 +471,155 @@ footer {
         padding: 10px 8px;
     }
 }
+
+.app.dark-mode {
+    background: #17251d;
+    color: #e5eee6;
+}
+
+.app.dark-mode .hero {
+    background: #20392a;
+    color: #e5eee6;
+}
+
+.app.dark-mode .recipe-form-section,
+.app.dark-mode .recipes-section {
+    background: #263c2e;
+    color: #e5eee6;
+}
+
+.app.dark-mode .section-heading h2,
+.app.dark-mode .recipe-card h3,
+.app.dark-mode .recipe-card h4,
+.app.dark-mode .empty-state h3 {
+    color: #e5eee6;
+}
+
+.app.dark-mode .section-heading .eyebrow {
+    color: #a8c9a9;
+}
+
+.app.dark-mode .heading-icon,
+.app.dark-mode .count {
+    color: #c6dfc5;
+    background: #34543d;
+}
+
+.app.dark-mode label {
+    color: #d5e5d7;
+}
+
+.app.dark-mode input,
+.app.dark-mode textarea,
+.app.dark-mode select {
+    color: #e5eee6;
+    background: #304738;
+    border-color: #49664e;
+}
+
+.app.dark-mode input::placeholder,
+.app.dark-mode textarea::placeholder {
+    color: #b0c1b2;
+}
+
+.app.dark-mode input:focus,
+.app.dark-mode textarea:focus,
+.app.dark-mode select:focus {
+    background: #385340;
+    border-color: #91b995;
+}
+
+.app.dark-mode .recipe-controls {
+    background: #203529;
+}
+
+.app.dark-mode .recipe-card {
+    background: #304738;
+    color: #e5eee6;
+}
+
+.app.dark-mode .recipe-card:hover {
+    background: #3a5541;
+}
+
+.app.dark-mode .recipe-card p,
+.app.dark-mode .recipe-card ul {
+    color: #d0ded1;
+}
+
+.app.dark-mode .food-icon {
+    background: #405d45;
+}
+
+.app.dark-mode .time {
+    color: #d8ead8;
+    background: #405d45;
+}
+
+.app.dark-mode .empty-state {
+    color: #c4d4c6;
+    background: #304738;
+}
+
+.app.dark-mode .secondary-button {
+    color: #e0eee0;
+    background: #3d5a43;
+}
+
+.app.dark-mode .secondary-button:hover {
+    background: #4a694f;
+}
+
+.app.dark-mode .delete-button {
+    color: #f0aaa2;
+    background: #573b38;
+}
+
+.app.dark-mode .delete-button:hover {
+    background: #694541;
+}
+
+.app.dark-mode footer {
+    color: #b0c1b2;
+}
+
+.app.dark-mode .dark-mode-toggle {
+    color: #e5eee6;
+    background: #3d5a43;
+    border-color: #58765d;
+}
+
+.app.dark-mode .dark-mode-toggle:hover {
+    background: #4a694f;
+}
+.admin-section {
+    width: 100%;
+    max-width: 700px;
+    margin: 35px auto;
+    text-align: center;
+}
+.admin-section {
+    width: 100%;
+    max-width: 700px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.admin-section .admin-heading {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+.admin-section .admin-heading > div {
+    width: 100%;
+    text-align: center;
+}
+
+.admin-section .admin-heading .eyebrow,
+.admin-section .admin-heading h2 {
+    text-align: center;
+    width: 100%;
+}

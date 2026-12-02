@@ -22,12 +22,17 @@ AplikacijaRecepti je spletna aplikacija, v kateri uporabnik vodi svojo zbirko re
 - Brisanje receptov.
 - Iskanje receptov po imenu.
 - Razvrščanje receptov po imenu ali času priprave, naraščajoče ali padajoče.
+- Registracija in prijava uporabnikov.
+- Uporabniške vloge (USER in ADMIN).
+- Shranjevanje receptov med priljubljene.
+- Upravljanje lastnih receptov.
+- Skrbniško upravljanje registriranih uporabnikov.
+- Preklapljanje med svetlim in temnim načinom prikaza (Dark mode).
 
 ### 1.2 Obseg rešitve in morebitne omejitve
 
 Aplikacija pokriva osnovno upravljanje receptov (dodajanje, pregled, urejanje, brisanje, iskanje in razvrščanje). Zavedamo se naslednjih omejitev:
 
-- Ni uporabniških računov, vsi uporabniki si delijo isto zbirko receptov.
 - Sestavine so vpisane kot besedilo, ločeno z vejicami, brez količin in enot.
 - Recepti nimajo slik, kategorij ali oznak.
 - Iskanje deluje samo po imenu recepta.
@@ -115,11 +120,23 @@ AplikacijaRecepti/
 │   │   │   ├── java/
 │   │   │   │   └── si/um/feri/backend/
 │   │   │   │       ├── controller/
+│   │   │   │       │   ├── AdminController.java
+│   │   │   │       │   ├── AuthController.java
+│   │   │   │       │   ├── FavoriteController.java
 │   │   │   │       │   └── RecipeController.java
 │   │   │   │       ├── model/
+│   │   │   │       │   ├── AppUser.java
+│   │   │   │       │   ├── AuthToken.java
+│   │   │   │       │   ├── Favorite.java
 │   │   │   │       │   └── Recipe.java
 │   │   │   │       ├── repository/
+│   │   │   │       │   ├── AppUserRepository.java
+│   │   │   │       │   ├── AuthTokenRepository.java
+│   │   │   │       │   ├── FavoriteRepository.java
 │   │   │   │       │   └── RecipeRepository.java
+│   │   │   │       ├── service/
+│   │   │   │       │   ├── AdminInitializer.java
+│   │   │   │       │   └── AuthService.java
 │   │   │   │       └── BackendApplication.java
 │   │   │   └── resources/
 │   │   │       └── application.properties
@@ -155,7 +172,9 @@ AplikacijaRecepti/
 │   │   ├── diagram-primera-uporabe.png
 │   │   └── podrobni-opisi-neimplementiranih-funkcionalnosti.md
 │   ├── vaja7/
-│   │   └── class-diagram.png
+│   │   └── UMLdiagram.png
+│   ├── vaja8/
+│   │   └── user-stories_v2.md
 │   └── user-stories.md
 ├── .gitignore
 └── README.md
@@ -166,9 +185,10 @@ AplikacijaRecepti/
 Mapa `backend` vsebuje zaledni del aplikacije, razvit v Javi s pomočjo Spring Boot.
 
 - `backend/src/main/java/si/um/feri/backend` – vsebuje glavno Java kodo aplikacije.
-- `controller` – vsebuje `RecipeController`, ki sprejema HTTP zahtevke in skrbi za komunikacijo s frontendom.
-- `model` – vsebuje razred `Recipe`, ki predstavlja recept.
-- `repository` – vsebuje `RecipeRepository`, ki omogoča dostop do podatkovne baze.
+- `controller` – vsebuje kontrolerje, ki sprejemajo HTTP zahtevke in skrbijo za komunikacijo s frontendom.
+- `model` – vsebuje razrede, ki predstavljajo podatke aplikacije.
+- `repository` – vsebuje vmesnike za dostop do podatkovne baze.
+- `service` – vsebuje poslovno logiko aplikacije.
 - `resources/application.properties` – vsebuje konfiguracijo aplikacije in povezavo s podatkovno bazo.
 - `backend/src/test` – vsebuje testne datoteke.
 - `pom.xml` – vsebuje odvisnosti in konfiguracijo Maven projekta.
@@ -191,21 +211,24 @@ Mapa `frontend` vsebuje uporabniški vmesnik, razvit s knjižnico React.
 
 ### 6.3 Dokumentacija
 
-Mapa docs vsebuje dokumentacijo, pripravljeno za posamezne vaje.
+Mapa `docs` vsebuje dokumentacijo, pripravljeno za posamezne vaje.
 
-Mapa docs/vaja5 vsebuje dokumentacijo za peto vajo:
+Mapa `docs/vaja5` vsebuje dokumentacijo za peto vajo:
 
-diagram-primera-uporabe.png – diagram primerov uporabe.
+- `diagram-primera-uporabe.png` – diagram primerov uporabe.
+- `podrobni-opisi-neimplementiranih-funkcionalnosti.md` – podrobni opisi še neimplementiranih primerov uporabe.
 
-podrobni-opisi-neimplementiranih-funkcionalnosti.md – podrobni opisi še neimplementiranih primerov uporabe.
+Mapa `docs/vaja7` vsebuje dokumentacijo za sedmo vajo:
 
-Mapa docs/vaja7 vsebuje dokumentacijo za sedmo vajo:
+- `UMLdiagram.png` – UML diagram razredov aplikacije AplikacijaRecepti.
 
-class-diagram.png – UML diagram razredov aplikacije AplikacijaRecepti.
+Mapa `docs/vaja8` vsebuje dokumentacijo za osmo vajo:
 
-Datoteka user-stories.md vsebuje uporabniške zgodbe, kriterije sprejemljivosti in podrobnosti implementacije funkcionalnosti, pripravljenih za šesto vajo.
+- `user-stories_v2.md` – uporabniške zgodbe, kriteriji sprejemljivosti in opis implementiranih funkcionalnosti osme vaje.
 
-V korenski mapi se nahajata tudi .gitignore, ki določa datoteke in mape, ki jih Git ne vključuje v repozitorij, in README.md z dokumentacijo projekta.
+Datoteka `user-stories.md` vsebuje uporabniške zgodbe, kriterije sprejemljivosti in podrobnosti implementacije funkcionalnosti, pripravljenih za šesto vajo.
+
+V korenski mapi se nahajata tudi `.gitignore`, ki določa datoteke in mape, ki jih Git ne vključuje v repozitorij, in `README.md` z dokumentacijo projekta.
 
 ## 7. Navodila za nameščanje in zagon
 
@@ -273,11 +296,11 @@ Backend se zažene na naslovu:
 
 REST API je dostopen na naslovu:
 
-[http://localhost:8080/api/recipes](http://localhost:8080/api/recipes)
+`http://localhost:8080/api/recipes`
 
 Dokumentacija API-ja (Swagger UI):
 
-[http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+`http://localhost:8080/swagger-ui/index.html`
 
 ### 7.5 Zagon frontenda
 
@@ -309,7 +332,7 @@ Za pravilno delovanje aplikacije morata biti frontend in backend zagnana hkrati.
 
 Izvorna koda projekta je shranjena v GitHub repozitoriju:
 
-[https://github.com/jtrajkova11/AplikacijaRecepti](https://github.com/jtrajkova11/AplikacijaRecepti)
+[GitHub – AplikacijaRecepti](https://github.com/jtrajkova11/AplikacijaRecepti)
 
 Pri razvoju projekta uporabljamo Git in GitHub. Vsak član ekipe razvija in shranjuje svoje spremembe na svoji veji (branch), s čimer preprečimo neposredno prepisovanje kode drugih članov. Ko je posamezna naloga zaključena, razvijalec ustvari Pull Request, prek katerega se spremembe pregledajo in združijo v glavno vejo `main`.
 
@@ -498,16 +521,18 @@ Pri pisanju kode upoštevamo enotna pravila, da je projekt pregleden, razumljiv 
 - Gesel in drugih občutljivih podatkov ne zapisujemo neposredno v izvorno kodo ali javni GitHub repozitorij.
 
 ## 10. Uporabniške zgodbe (vaja 6)
- 
+
 Uporabniške zgodbe, kriteriji sprejemljivosti in podrobnosti implementacije za prijavo, vloge in shranjevanje receptov:
-[docs/user-stories.md](docs/user-stories.md)
+
+[Uporabniške zgodbe – vaja 6](docs/user-stories.md)
 
 ## 11. Razredni diagram (vaja 7)
 
 ### UML diagram razredov
 
 UML diagram razredov prikazuje načrtovano strukturo aplikacije AplikacijaRecepti. Prikazuje glavne razrede, njihove atribute, metode in povezave med njimi. Diagram zajema trenutno implementirane in načrtovane funkcionalnosti aplikacije, ki so bile določene v diagramu primerov uporabe (DPU).
-![UML diagram razredov – AplikacijaRecepti](docs/vaja7/class-diagram.png)
+
+![UML diagram razredov – AplikacijaRecepti](docs/vaja7/UMLdiagram.png)
 
 ### Opis razredov in njihovih metod
 
@@ -584,7 +609,7 @@ Ključne metode:
 - `deleteById(id)` – izbriše recept po ID-ju.
 - `findByImeContainingIgnoreCase(ime)` – poišče recepte glede na ime brez razlikovanja med velikimi in malimi črkami.
 
-**9. SavedRecipe**
+**9. Favorite**
 
 Razred predstavlja povezavo med uporabnikom in receptom, ki ga je uporabnik shranil med priljubljene recepte.
 
@@ -592,14 +617,14 @@ Ključni metodi:
 - `save()` – shrani recept med priljubljene.
 - `remove()` – odstrani recept iz seznama priljubljenih receptov.
 
-**10. SavedRecipeRepository**
+**10. FavoriteRepository**
 
-Vmesnik omogoča upravljanje shranjenih receptov posameznih uporabnikov.
+Vmesnik omogoča upravljanje priljubljenih receptov posameznih uporabnikov.
 
 Ključne metode:
-- `save(savedRecipe)` – shrani recept med priljubljene.
-- `delete(userId, recipeId)` – odstrani shranjeni recept.
-- `findByUser(userId)` – pridobi vse shranjene recepte določenega uporabnika.
+- `save(favorite)` – shrani recept med priljubljene.
+- `delete(userId, recipeId)` – odstrani recept iz seznama priljubljenih.
+- `findByUser(userId)` – pridobi vse priljubljene recepte določenega uporabnika.
 
 **11. AdminController**
 
@@ -615,3 +640,18 @@ Ključne metode:
 Diagram prikazuje povezave med uporabniki, njihovimi vlogami, recepti, avtentikacijskimi žetoni in shranjenimi recepti. En uporabnik ima eno uporabniško vlogo in lahko ustvari več receptov, uporablja več avtentikacijskih žetonov ter shrani več priljubljenih receptov. Recept je lahko shranjen med priljubljene pri več uporabnikih.
 
 Kontrolerji sodelujejo s storitvenimi razredi in repozitoriji pri izvajanju posameznih funkcionalnosti. Repozitoriji omogočajo dostop do podatkov in njihovo shranjevanje v podatkovno bazo.
+
+## 12. Implementacija novih funkcionalnosti (vaja 8)
+
+V okviru osme vaje so bile implementirane in nadgrajene naslednje funkcionalnosti:
+
+- Registracija in prijava uporabnikov.
+- Uporabniške vloge USER in ADMIN.
+- Shranjevanje receptov med priljubljene.
+- Upravljanje lastnih receptov.
+- Skrbniško pregledovanje registriranih uporabnikov in odstranjevanje uporabniških računov.
+- Preklapljanje med svetlim in temnim načinom prikaza (Dark mode).
+
+Podrobnejši opis uporabniških zgodb, kriterijev sprejemljivosti in implementiranih funkcionalnosti je na voljo v dokumentaciji:
+
+[Uporabniške zgodbe – vaja 8](docs/vaja8/user-stories_v2.md)

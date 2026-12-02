@@ -1,12 +1,11 @@
+
 package si.um.feri.backend.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Recipe {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -16,9 +15,12 @@ public class Recipe {
     private String sestavine;
     private int casPriprave;
 
-    public Recipe() {
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private AppUser user;
 
-}
+    public Recipe() {
+    }
 
     public Recipe(String ime, String opis, String sestavine, int casPriprave) {
         this.ime = ime;
@@ -61,5 +63,13 @@ public class Recipe {
 
     public void setCasPriprave(int casPriprave) {
         this.casPriprave = casPriprave;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 }
