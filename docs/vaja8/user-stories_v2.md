@@ -2,8 +2,7 @@
 
 V dokumentu sta predstavljeni dve novi oziroma razširjeni funkcionalnosti, implementirani v okviru vaje 8.
 
-Obstoječe uporabniške zgodbe US-01 do US-05 so opisane v dokumentu [Uporabniške zgodbe – vaja 6](user-stories.md). V tem dokumentu sta podrobneje predstavljeni nadgradnja skrbniškega upravljanja uporabnikov in nova funkcionalnost temnega načina prikaza.
-
+Obstoječe uporabniške zgodbe US-01 do US-05 so opisane v dokumentu [Uporabniške zgodbe – vaja 6](../vaja6/user-stories.md).
 ---
 
 ## US-05 – Nadgradnja skrbniškega upravljanja uporabnikov
