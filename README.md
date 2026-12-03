@@ -655,7 +655,7 @@ V okviru osme vaje so bile implementirane in nadgrajene naslednje funkcionalnost
 - Upravljanje lastnih receptov.
 - Skrbniško pregledovanje registriranih uporabnikov in odstranjevanje uporabniških računov.
 - Preklapljanje med svetlim in temnim načinom prikaza (Dark mode).
-- - Dodajanje slik k receptom.
+- Dodajanje slik k receptom.
 - Ocenjevanje receptov (1–5) in komentiranje, ki ju lahko izvajajo samo prijavljeni uporabniki.
 - Skrbniško brisanje komentarjev.
 
