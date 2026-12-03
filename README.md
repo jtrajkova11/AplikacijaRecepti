@@ -146,6 +146,12 @@ AplikacijaRecepti/
 │   │   └── test/
 │   │       └── java/
 │   │           └── si/um/feri/backend/
+│   │               ├── controller/
+│   │               │   ├── AdminControllerTest.java
+│   │               │   ├── FavoriteControllerTest.java
+│   │               │   └── RecipeControllerTest.java
+│   │               ├── service/
+│   │               │   └── AuthServiceTest.java
 │   │               └── BackendApplicationTests.java
 │   ├── mvnw
 │   ├── mvnw.cmd
@@ -180,6 +186,8 @@ AplikacijaRecepti/
 │   │   └── UMLdiagram.png
 │   └── vaja8/
 │       └── user-stories_v2.md
+├── testiranje/
+│   └── porocilo_testiranja.md
 ├── .gitignore
 └── README.md
 ```
@@ -194,7 +202,7 @@ Mapa `backend` vsebuje zaledni del aplikacije, razvit v Javi s pomočjo Spring B
 - `repository` – vsebuje vmesnike za dostop do podatkovne baze.
 - `service` – vsebuje poslovno logiko aplikacije.
 - `resources/application.properties` – vsebuje konfiguracijo aplikacije in povezavo s podatkovno bazo.
-- `backend/src/test` – vsebuje testne datoteke.
+- `backend/src/test` – vsebuje unit teste (JUnit 5 in Mockito) ter privzeti test zagona aplikacije. Opis testov je v poročilu `testiranje/porocilo_testiranja.md`.
 - `pom.xml` – vsebuje odvisnosti in konfiguracijo Maven projekta.
 - `mvnw` in `mvnw.cmd` – omogočata uporabo Maven Wrapperja.
 
@@ -662,3 +670,15 @@ V okviru osme vaje so bile implementirane in nadgrajene naslednje funkcionalnost
 Podrobnejši opis uporabniških zgodb, kriterijev sprejemljivosti in implementiranih funkcionalnosti je na voljo v dokumentaciji:
 
 [Uporabniške zgodbe – vaja 8](docs/vaja8/user-stories_v2.md)
+
+## 13. Testiranje (unit testi)
+
+Za zaledje aplikacije smo napisali unit teste (JUnit 5 in Mockito), ki ne potrebujejo podatkovne baze. Vsak član skupine je napisal vsaj štiri teste, ki pokrivajo pozitivne in negativne scenarije. Testi so v mapi `backend/src/test/java/si/um/feri/backend`, poročilo o testiranju pa je v mapi `testiranje`. Vsebuje opis testov, odgovornosti članov skupine ter analizo rezultatov, vključno z napako, ki so jo testi odkrili (en test zato namenoma pade).
+
+[Poročilo o testiranju](testiranje/porocilo_testiranja.md)
+
+Teste zaženemo v mapi `backend`:
+
+```powershell
+.\mvnw.cmd test "-Dtest=FavoriteControllerTest,RecipeControllerTest,AuthServiceTest,AdminControllerTest"
+```
