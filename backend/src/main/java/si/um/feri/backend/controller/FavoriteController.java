@@ -58,7 +58,8 @@ public class FavoriteController {
         AppUser user = getUserFromAuthorization(authorization);
 
         if (user == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or missing token");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Invalid or missing token");
         }
 
         Recipe recipe = recipeRepository.findById(recipeId).orElse(null);
@@ -68,13 +69,15 @@ public class FavoriteController {
         }
 
         if (favoriteRepository.findByUserIdAndRecipeId(user.getId(), recipeId).isPresent()) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Recipe is already in favorites");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Recipe is already in favorites");
         }
 
         Favorite favorite = new Favorite(user, recipe);
         favoriteRepository.save(favorite);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body("Recipe added to favorites");
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("Recipe added to favorites");
     }
 
     @DeleteMapping("/{recipeId}")
