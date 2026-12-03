@@ -11,7 +11,8 @@ function formatRecipe(recipe) {
             ? recipe.sestavine.split(',').map(item => item.trim())
             : [],
         prepTime: recipe.casPriprave,
-        ownerUsername: recipe.user?.username || null
+        ownerUsername: recipe.user?.username || null,
+        imageUrl: recipe.imageUrl || ''
     }
 }
 
@@ -52,6 +53,12 @@ function App() {
     const [ingredients, setIngredients] = useState('')
     const [prepTime, setPrepTime] = useState('')
     const [editingId, setEditingId] = useState(null)
+
+    const [imageData, setImageData] = useState('')
+    const [ratingSummary, setRatingSummary] = useState({})
+    const [openCommentsId, setOpenCommentsId] = useState(null)
+    const [comments, setComments] = useState([])
+    const [commentText, setCommentText] = useState('')
 
     const isAdmin = userRole?.trim().toUpperCase() === 'ADMIN'
 
@@ -107,6 +114,160 @@ function App() {
                 setFavoriteIds(new Set())
             })
     }, [token])
+
+    function loadRatings() {
+        fetch('http://localhost:8080/api/feedback/summary', {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+        })
+            .then(response => (response.ok ? response.json() : {}))
+            .then(data => setRatingSummary(data))
+            .catch(error => console.error(error))
+    }
+
+    useEffect(() => {
+        loadRatings()
+    }, [token])
+
+    function handleImageChange(event) {
+        const file = event.target.files[0]
+
+        if (!file) return
+
+        if (!file.type.startsWith('image/')) {
+            alert('Izberi slikovno datoteko.')
+            return
+        }
+
+        const reader = new FileReader()
+
+        reader.onload = () => {
+            const img = new Image()
+
+            img.onload = () => {
+                const scale = Math.min(1, 800 / img.width)
+                const canvas = document.createElement('canvas')
+                canvas.width = img.width * scale
+                canvas.height = img.height * scale
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+                setImageData(canvas.toDataURL('image/jpeg', 0.8))
+            }
+
+            img.src = reader.result
+        }
+
+        reader.readAsDataURL(file)
+    }
+
+    async function rateRecipe(recipeId, score) {
+        if (!token) {
+            alert('Za ocenjevanje se prijavi.')
+            return
+        }
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/recipes/${recipeId}/rating`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ score })
+                }
+            )
+
+            if (!response.ok) {
+                throw new Error('Error saving rating.')
+            }
+
+            loadRatings()
+        } catch (error) {
+            console.error(error)
+            alert('Ocene ni bilo mogoče shraniti.')
+        }
+    }
+
+    async function toggleComments(recipeId) {
+        if (openCommentsId === recipeId) {
+            setOpenCommentsId(null)
+            return
+        }
+
+        setOpenCommentsId(recipeId)
+        setComments([])
+        setCommentText('')
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/recipes/${recipeId}/comments`
+            )
+
+            if (response.ok) {
+                setComments(await response.json())
+            }
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    async function addComment(recipeId, event) {
+        event.preventDefault()
+
+        if (!token || !commentText.trim()) return
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/recipes/${recipeId}/comments`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ text: commentText.trim() })
+                }
+            )
+
+            if (!response.ok) {
+                throw new Error('Error saving comment.')
+            }
+
+            const saved = await response.json()
+            setComments(previous => [saved, ...previous])
+            setCommentText('')
+        } catch (error) {
+            console.error(error)
+            alert('Komentarja ni bilo mogoče objaviti.')
+        }
+    }
+
+    async function deleteComment(commentId) {
+        if (!token || !isAdmin) return
+
+        if (!window.confirm('Ali res želiš izbrisati ta komentar?')) return
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/comments/${commentId}`,
+                {
+                    method: 'DELETE',
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+
+            if (!response.ok) {
+                throw new Error('Error deleting comment.')
+            }
+
+            setComments(previous => previous.filter(comment => comment.id !== commentId))
+        } catch (error) {
+            console.error(error)
+            alert('Komentarja ni bilo mogoče izbrisati.')
+        }
+    }
 
     async function handleAuthSubmit(event) {
         event.preventDefault()
@@ -259,7 +420,8 @@ function App() {
                 .map(item => item.trim())
                 .filter(Boolean)
                 .join(', '),
-            casPriprave: Number(prepTime)
+            casPriprave: Number(prepTime),
+            imageUrl: imageData
         }
 
         try {
@@ -315,6 +477,7 @@ function App() {
         setIngredients('')
         setPrepTime('')
         setEditingId(null)
+        setImageData('')
     }
 
     function editRecipe(recipe) {
@@ -327,6 +490,7 @@ function App() {
         setDescription(recipe.description)
         setIngredients(recipe.ingredients.join(', '))
         setPrepTime(String(recipe.prepTime))
+        setImageData(recipe.imageUrl || '')
 
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
@@ -681,6 +845,34 @@ function App() {
                             />
                         </div>
 
+                        <div className="control-group full-width">
+                            <label htmlFor="image">Slika recepta</label>
+                            <input
+                                key={imageData ? 'has-image' : 'no-image'}
+                                id="image"
+                                type="file"
+                                accept="image/*"
+                                onChange={handleImageChange}
+                            />
+
+                            {imageData && (
+                                <>
+                                    <img
+                                        className="recipe-image"
+                                        src={imageData}
+                                        alt="Predogled"
+                                    />
+                                    <button
+                                        className="secondary-button"
+                                        type="button"
+                                        onClick={() => setImageData('')}
+                                    >
+                                        Odstrani sliko
+                                    </button>
+                                </>
+                            )}
+                        </div>
+
                         <div className="form-actions full-width">
                             <button className="primary-button" type="submit">
                                 {editingId !== null ? 'Shrani spremembe' : '+ Dodaj recept'}
@@ -790,6 +982,7 @@ function App() {
                         {displayedRecipes.map(recipe => {
                             const isOwner = recipe.ownerUsername === currentUser
                             const canDelete = isAdmin || isOwner
+                            const summary = ratingSummary[recipe.id]
 
                             return (
                                 <article className="recipe-card" key={recipe.id}>
@@ -799,6 +992,14 @@ function App() {
                                             ◷ {recipe.prepTime} min
                                         </span>
                                     </div>
+
+                                    {recipe.imageUrl && (
+                                        <img
+                                            className="recipe-image"
+                                            src={recipe.imageUrl}
+                                            alt={recipe.name}
+                                        />
+                                    )}
 
                                     <h3>{recipe.name}</h3>
 
@@ -810,6 +1011,85 @@ function App() {
                                             <li key={index}>{ingredient}</li>
                                         ))}
                                     </ul>
+                                    <div className="rating-box">
+                                        <span>
+                                            ★ {summary ? summary.average : '–'} ({summary ? summary.count : 0})
+                                        </span>
+
+                                        {currentUser && (
+                                            <span>
+                                                {[1, 2, 3, 4, 5].map(star => (
+                                                    <button
+                                                        key={star}
+                                                        type="button"
+                                                        className={
+                                                            star <= (summary?.mine || 0)
+                                                                ? 'star active'
+                                                                : 'star'
+                                                        }
+                                                        onClick={() => rateRecipe(recipe.id, star)}
+                                                        aria-label={`Oceni z ${star}`}
+                                                    >
+                                                        ★
+                                                    </button>
+                                                ))}
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <button
+                                        className="secondary-button"
+                                        type="button"
+                                        onClick={() => toggleComments(recipe.id)}
+                                    >
+                                        {openCommentsId === recipe.id ? 'Skrij komentarje' : 'Komentarji'}
+                                    </button>
+
+                                    {openCommentsId === recipe.id && (
+                                        <div className="comments-box">
+                                            {comments.length === 0 && <p>Še ni komentarjev.</p>}
+
+                                            {comments.map(comment => (
+                                                <div className="comment" key={comment.id}>
+                                                    <div>
+                                                        <strong>{comment.username}</strong>{' '}
+                                                        <small>
+                                                            {new Date(comment.createdAt).toLocaleString('sl-SI')}
+                                                        </small>
+                                                        <p>{comment.text}</p>
+                                                    </div>
+
+                                                    {isAdmin && (
+                                                        <button
+                                                            className="delete-button"
+                                                            type="button"
+                                                            onClick={() => deleteComment(comment.id)}
+                                                        >
+                                                            Izbriši
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            ))}
+
+                                            {currentUser ? (
+                                                <form onSubmit={event => addComment(recipe.id, event)}>
+                                                    <textarea
+                                                        value={commentText}
+                                                        onChange={event => setCommentText(event.target.value)}
+                                                        rows="2"
+                                                        maxLength="1000"
+                                                        placeholder="Napiši komentar ..."
+                                                        required
+                                                    />
+                                                    <button className="primary-button" type="submit">
+                                                        Objavi
+                                                    </button>
+                                                </form>
+                                            ) : (
+                                                <p>Za komentiranje se prijavi.</p>
+                                            )}
+                                        </div>
+                                    )}
 
                                     {currentUser && (
                                         <div className="card-actions">
