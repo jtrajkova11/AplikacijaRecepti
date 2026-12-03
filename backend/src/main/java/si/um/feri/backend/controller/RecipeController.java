@@ -4,12 +4,14 @@ package si.um.feri.backend.controller;
 import si.um.feri.backend.model.AppUser;
 import si.um.feri.backend.model.Recipe;
 import si.um.feri.backend.repository.RecipeRepository;
+import si.um.feri.backend.repository.FavoriteRepository;
 import si.um.feri.backend.service.AuthService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Sort;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,12 +22,15 @@ import java.util.Optional;
 public class RecipeController {
 
     private final RecipeRepository recipeRepository;
+    private final FavoriteRepository favoriteRepository;
     private final AuthService authService;
 
     public RecipeController(
             RecipeRepository recipeRepository,
+            FavoriteRepository favoriteRepository,
             AuthService authService) {
         this.recipeRepository = recipeRepository;
+        this.favoriteRepository = favoriteRepository;
         this.authService = authService;
     }
 
@@ -135,6 +140,7 @@ public class RecipeController {
     }
 
     @DeleteMapping("/{id}")
+    @Transactional
     public ResponseEntity<Void> deleteRecipe(
             @PathVariable Long id,
             @RequestHeader("Authorization") String authorization) {
@@ -161,6 +167,8 @@ public class RecipeController {
         if (!isAdmin && !isOwner) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
+
+        favoriteRepository.deleteAllByRecipeId(id);
 
         recipeRepository.delete(recipe);
 

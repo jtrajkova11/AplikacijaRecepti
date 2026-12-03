@@ -16,4 +16,6 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Long> {
     void deleteByUserIdAndRecipeId(Long userId, Long recipeId);
 
     void deleteAllByUserId(Long userId);
+
+    void deleteAllByRecipeId(Long recipeId);
 }
