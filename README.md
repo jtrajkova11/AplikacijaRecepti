@@ -28,13 +28,16 @@ AplikacijaRecepti je spletna aplikacija, v kateri uporabnik vodi svojo zbirko re
 - Upravljanje lastnih receptov.
 - Skrbniško upravljanje registriranih uporabnikov.
 - Preklapljanje med svetlim in temnim načinom prikaza (Dark mode).
+- - Dodajanje slik k receptom.
+- Ocenjevanje receptov (1–5) in komentiranje, ki ju lahko izvajajo samo prijavljeni uporabniki.
+- Skrbniško brisanje komentarjev.
 
 ### 1.2 Obseg rešitve in morebitne omejitve
 
 Aplikacija pokriva osnovno upravljanje receptov (dodajanje, pregled, urejanje, brisanje, iskanje in razvrščanje). Zavedamo se naslednjih omejitev:
 
 - Sestavine so vpisane kot besedilo, ločeno z vejicami, brez količin in enot.
-- Recepti nimajo slik, kategorij ali oznak.
+- Recepti nimajo kategorij ali oznak.
 - Iskanje deluje samo po imenu recepta.
 - Aplikacija je trenutno namenjena lokalnemu zagonu, za delovanje morata teči frontend in backend ter podatkovna baza PostgreSQL.
 - Uporabniški vmesnik je samo v slovenščini.
@@ -652,6 +655,9 @@ V okviru osme vaje so bile implementirane in nadgrajene naslednje funkcionalnost
 - Upravljanje lastnih receptov.
 - Skrbniško pregledovanje registriranih uporabnikov in odstranjevanje uporabniških računov.
 - Preklapljanje med svetlim in temnim načinom prikaza (Dark mode).
+- - Dodajanje slik k receptom.
+- Ocenjevanje receptov (1–5) in komentiranje, ki ju lahko izvajajo samo prijavljeni uporabniki.
+- Skrbniško brisanje komentarjev.
 
 Podrobnejši opis uporabniških zgodb, kriterijev sprejemljivosti in implementiranih funkcionalnosti je na voljo v dokumentaciji:
 
