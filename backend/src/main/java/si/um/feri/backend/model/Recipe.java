@@ -15,6 +15,17 @@ public class Recipe {
     private String sestavine;
     private int casPriprave;
 
+    @Column(columnDefinition = "TEXT")
+    private String imageUrl;
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     private AppUser user;

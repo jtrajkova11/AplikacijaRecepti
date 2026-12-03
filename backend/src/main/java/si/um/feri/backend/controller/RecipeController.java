@@ -128,6 +128,7 @@ public class RecipeController {
         recipe.setOpis(updatedRecipe.getOpis());
         recipe.setSestavine(updatedRecipe.getSestavine());
         recipe.setCasPriprave(updatedRecipe.getCasPriprave());
+        recipe.setImageUrl(updatedRecipe.getImageUrl());
 
         Recipe savedRecipe = recipeRepository.save(recipe);
 

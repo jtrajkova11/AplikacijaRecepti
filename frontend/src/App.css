@@ -623,3 +623,60 @@ footer {
     text-align: center;
     width: 100%;
 }
+
+.recipe-image {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 8px 0;
+}
+
+.rating-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.star {
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #bbb;
+    padding: 0 2px;
+}
+
+.star.active {
+    color: #f5a623;
+}
+
+.comments-box {
+    margin-top: 12px;
+}
+
+.comment {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.comment p {
+    margin: 4px 0 0;
+}
+
+.comments-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.comments-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
