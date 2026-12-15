@@ -25,6 +25,10 @@ public class RecipeController {
     private final FavoriteRepository favoriteRepository;
     private final AuthService authService;
 
+    static final int MIN_PORCIJE = 1;
+    static final int MAX_PORCIJE = 50;
+    static final int DEFAULT_PORCIJE = 4;
+
     public RecipeController(
             RecipeRepository recipeRepository,
             FavoriteRepository favoriteRepository,
@@ -43,6 +47,12 @@ public class RecipeController {
 
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        if (recipe.getPorcije() == null) {
+            recipe.setPorcije(DEFAULT_PORCIJE);
+        } else if (!isValidPorcije(recipe.getPorcije())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
 
         recipe.setUser(user);
@@ -129,11 +139,20 @@ public class RecipeController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
+        if (updatedRecipe.getPorcije() != null
+                && !isValidPorcije(updatedRecipe.getPorcije())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
         recipe.setIme(updatedRecipe.getIme());
         recipe.setOpis(updatedRecipe.getOpis());
         recipe.setSestavine(updatedRecipe.getSestavine());
         recipe.setCasPriprave(updatedRecipe.getCasPriprave());
         recipe.setImageUrl(updatedRecipe.getImageUrl());
+
+        if (updatedRecipe.getPorcije() != null) {
+            recipe.setPorcije(updatedRecipe.getPorcije());
+        }
 
         Recipe savedRecipe = recipeRepository.save(recipe);
 
@@ -174,6 +193,11 @@ public class RecipeController {
         recipeRepository.delete(recipe);
 
         return ResponseEntity.noContent().build();
+    }
+
+    // Število porcij mora biti celo število med MIN_PORCIJE in MAX_PORCIJE
+    private boolean isValidPorcije(int porcije) {
+        return porcije >= MIN_PORCIJE && porcije <= MAX_PORCIJE;
     }
 
     private AppUser getUserFromAuthorization(String authorization) {

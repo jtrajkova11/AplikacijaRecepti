@@ -26,6 +26,18 @@ public class Recipe {
         this.imageUrl = imageUrl;
     }
 
+    // Osnovno število porcij, za katero so zapisane količine sestavin (1-50).
+    // Pri starih receptih je null, frontend takrat uporabi 4.
+    private Integer porcije;
+
+    public Integer getPorcije() {
+        return porcije;
+    }
+
+    public void setPorcije(Integer porcije) {
+        this.porcije = porcije;
+    }
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     private AppUser user;
