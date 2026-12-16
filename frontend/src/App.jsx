@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
+import IngredientList from './IngredientList'
+import { DEFAULT_SERVINGS, MAX_SERVINGS, parseServings, SERVINGS_ERROR } from './scaleIngredients'
 
 function formatRecipe(recipe) {
     return {
@@ -12,7 +14,8 @@ function formatRecipe(recipe) {
             : [],
         prepTime: recipe.casPriprave,
         ownerUsername: recipe.user?.username || null,
-        imageUrl: recipe.imageUrl || ''
+        imageUrl: recipe.imageUrl || '',
+        servings: recipe.porcije || DEFAULT_SERVINGS
     }
 }
 
@@ -52,6 +55,7 @@ function App() {
     const [description, setDescription] = useState('')
     const [ingredients, setIngredients] = useState('')
     const [prepTime, setPrepTime] = useState('')
+    const [servings, setServings] = useState(String(DEFAULT_SERVINGS))
     const [editingId, setEditingId] = useState(null)
 
     const [imageData, setImageData] = useState('')
@@ -412,6 +416,11 @@ function App() {
             return
         }
 
+        if (!parseServings(servings).valid) {
+            alert(SERVINGS_ERROR)
+            return
+        }
+
         const recipeData = {
             ime: name.trim(),
             opis: description.trim(),
@@ -421,6 +430,7 @@ function App() {
                 .filter(Boolean)
                 .join(', '),
             casPriprave: Number(prepTime),
+            porcije: Number(servings),
             imageUrl: imageData
         }
 
@@ -476,6 +486,7 @@ function App() {
         setDescription('')
         setIngredients('')
         setPrepTime('')
+        setServings(String(DEFAULT_SERVINGS))
         setEditingId(null)
         setImageData('')
     }
@@ -490,6 +501,7 @@ function App() {
         setDescription(recipe.description)
         setIngredients(recipe.ingredients.join(', '))
         setPrepTime(String(recipe.prepTime))
+        setServings(String(recipe.servings))
         setImageData(recipe.imageUrl || '')
 
         window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -820,6 +832,21 @@ function App() {
                             />
                         </div>
 
+                        <div className="control-group">
+                            <label htmlFor="servings">Število porcij * (za katere so zapisane količine)</label>
+                            <input
+                                id="servings"
+                                type="number"
+                                min="1"
+                                max={MAX_SERVINGS}
+                                step="1"
+                                value={servings}
+                                onChange={event => setServings(event.target.value)}
+                                placeholder="Npr. 4"
+                                required
+                            />
+                        </div>
+
                         <div className="control-group full-width">
                             <label htmlFor="description">Opis</label>
                             <textarea
@@ -1005,12 +1032,11 @@ function App() {
 
                                     {recipe.description && <p>{recipe.description}</p>}
 
-                                    <h4>Sestavine</h4>
-                                    <ul>
-                                        {recipe.ingredients.map((ingredient, index) => (
-                                            <li key={index}>{ingredient}</li>
-                                        ))}
-                                    </ul>
+                                    <IngredientList
+                                        key={`${recipe.id}-${recipe.servings}-${recipe.ingredients.join('|')}`}
+                                        ingredients={recipe.ingredients}
+                                        baseServings={recipe.servings}
+                                    />
                                     <div className="rating-box">
                                         <span>
                                             ★ {summary ? summary.average : '–'} ({summary ? summary.count : 0})
