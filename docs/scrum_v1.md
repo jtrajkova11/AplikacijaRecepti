@@ -101,63 +101,164 @@ GitHub Project (tabla ToDo / Doing / Done): https://github.com/users/jtrajkova11
 
 ## 4. Ocena kakovosti specifikacije po modelu EPIC
 
-> Ta del izpolni skupina roÄno (ocene 1â€“5: 1 = sploh se ne strinjam, 2 = ne strinjam se, 3 = niti se strinjam niti se ne strinjam, 4 = strinjam se, 5 = popolnoma se strinjam). Iz slike iz navodil prepiÅ¡ite kriterije izbranih dveh dimenzij in jim dodajte ocene z utemeljitvijo, ki se nanaÅ¡a na zgornjo zgodbo in kriterije.
+Izbrani dimenziji: **Expressive in Interpretable**
 
-Izbrani dimenziji: **[IZBERITE DVE: Expressive / Precise / Interpretable / Compartmentalized]**
+## 4. Ocena kakovosti specifikacije po modelu EPIC
 
-### Dimenzija 1: [ime dimenzije]
+Ocene so na lestvici od 1 do 5 (1 = sploh se ne strinjam, 2 = ne strinjam se, 3 = niti se strinjam niti se ne strinjam, 4 = strinjam se, 5 = popolnoma se strinjam). Izbrani dimenziji: **Expressive (E)** in **Interpretable (I)**.
 
-| Kriterij (s slike) | Ocena (1â€“5) | Utemeljitev |
+Ocenjujemo izvirno uporabniško zgodbo, kot je navedena v navodilih (en stavek, brez dodatnih pojasnil). Sprejemne kriterije, razdelitev na naloge in GitHub Issues smo pripravili po tej oceni; opisani so v razdelkih 2, 3 in 5.
+
+### Dimenzija 1: Expressive (E)
+
+#### E1 – Nedvoumnost (Unambiguous)
+
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev                                                                                                     |
+|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------|
+| E1.1 Explicit Clarification-Seeking | 4           | Osnovna funkcionalnost je jasna, vendar bi bilo treba dodatno pojasniti način preračunavanja količin sestavin.  |
+| E1.2 Quantified / Measurable Requirements | 2           | Specifikacija ne vsebuje konkretnih številskih primerov ali merljivih omejitev pri spreminjanju števila porcij. |
+| E1.3 Bounded Vocabulary & Enumerated Definitions | 4           | Uporabljeni izrazi so razumljivi.                                                                               |
+| E1.4 Normative & Structural Consistency | 5           | Uporabniška zgodba sledi standardni strukturi in je napisana na razumljiv način.                                |
+| E1.5 Explicit Scope & Verification Boundaries | 3           | Ni natančno določeno, katere vrste sestavin in merskih enot so podprte ter kakšne so omejitve funkcionalnosti.  |
+
+#### E2 – Enovitost (Singular)
+
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev |
 |--------------------|-------------|-------------|
-| [kriterij 1] | [ ] | [ ] |
-| [kriterij 2] | [ ] | [ ] |
-| [kriterij 3] | [ ] | [ ] |
+| E2.1 Atomic Functional & Behavioral Statements | 5           | Uporabniška zgodba se osredotoča na eno glavno funkcionalnost – samodejno prilagajanje količin sestavin glede na število porcij. |
+| E2.2 Singular Architecture & Design Facts | 4           | Želeno vedenje je opisano,  arhitekturne in tehnične podrobnosti implementacije so določene. |
+| E2.3 Isolated Risk, Assumption, Edge-Case & Constraint Entries | 2           | Možni robni primeri, kot so neveljavno število porcij in decimalne količine sestavin, niso posebej opredeljeni. |
+| E2.4 Singular Definitional, Scenario & Relational Statements | 5           | Povezava med številom porcij in količinami sestavin je jasno izražena. |
+| E2.5 Singular Security & Privacy Properties | 3           | Funkcionalnost ne vključuje občutljivih podatkov, vendar varnostni in zasebnostni vidiki niso izrecno opredeljeni. |
 
-### Dimenzija 2: [ime dimenzije]
+#### E3 – Preverljivost (Verifiable)
 
-| Kriterij (s slike) | Ocena (1â€“5) | Utemeljitev |
-|--------------------|-------------|-------------|
-| [kriterij 1] | [ ] | [ ] |
-| [kriterij 2] | [ ] | [ ] |
-| [kriterij 3] | [ ] | [ ] |
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev                                                                                                                  |
+|--------------------|-------------|------------------------------------------------------------------------------------------------------------------------------|
+| E3.1 Verification Criteria & Measurable Outcomes | 4           | Pričakovani rezultat je razumljiv.                                                                                           |
+| E3.2 Verification Scenarios & Validation Methods | 5           | Funkcionalnost je mogoče preveriti s spreminjanjem števila porcij in preverjanjem pravilnosti preračunanih količin sestavin. |
+| E3.3 Comprehensive Verification Coverage | 5           | Specifikacija vključuje vseh možnih scenarijev, kot so povečanje ali zmanjšanje števila porcij in decimalne količine.        |
+| E3.4 Verification Completion & Readiness | 5           | Osnovno funkcionalnost je mogoče testirati, kot tudi popolno preverjanje.                                                    |
 
-**Sklep:** [kaj bi pri specifikaciji izboljÅ¡ali in zakaj]
+### Dimenzija 2: Interpretable (I)
 
+#### I1 – Skladnost (Conforming)
+
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev                                                                                                                 |
+|--------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------|
+| I1.1 Standardized Document Structure | 4           | Uporabniška zgodba sledi standardni strukturi, ki vključuje uporabniško vlogo, želeno funkcionalnost in pričakovano korist. |
+| I1.2 Stable, Unique Requirement Identifiers | 2           | Uporabniška zgodba v opisu nima posebej določenega enoličnega identifikatorja zahteve.                                      |
+| I1.3 Explicit Template Declaration & Enforcement | 5           | Uporabljen je standardni vzorec uporabniške zgodbe.                                                                         |
+
+#### I2 – Doslednost (Consistent)
+
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev                                                                                                 |
+|--------------------|-------------|-------------------------------------------------------------------------------------------------------------|
+| I2.1 Standardized Terminology & Concept Definitions | 4           | Izrazi, povezani z recepti, sestavinami in številom porcij, so uporabljeni dosledno in so razumljivi.       |
+| I2.2 Uniform Identifiers & Notation | 2           | Specifikacija ne določa enotnega načina označevanja zahtev in zapisa količin sestavin.                      |
+| I2.3 Cross-Artifactual Alignment & Traceability | 5           | Uporabniška zgodba je jasno povezana s sprejemnimi kriteriji, implementacijskimi nalogami in GitHub Issues. |
+| I2.4 Consistent Organizational Structure | 4           | Uporabniška zgodba ima jasno strukturo |
+
+#### I3 – Razumljivost (Comprehensible)
+
+| Kriterij (s slike) | Ocena (1–5) | Utemeljitev                                                                                   |
+|--------------------|-------------|-----------------------------------------------------------------------------------------------|
+| I3.1 Structured Document Organization | 4           | Uporabniška zgodba je kratka, logično oblikovana in enostavna za razumevanje.                 |
+| I3.2 Cross-Document Context & Navigation | 4           | Specifikacija  vsebuje izrecnih povezav do povezanih dokumentov ali drugih projektnih zahtev. |
+| I3.3 Comprehension Support | 5           | Osnovna funkcionalnost je razumljiva.                                                         |
+
+### Zaključek
+
+Na podlagi ocene po modelu EPIC ugotavljamo, da je naša uporabniška zgodba razmeroma jasna in razumljiva, predvsem glede osnovne funkcionalnosti in povezave med številom porcij ter količinami sestavin.
+
+Najmočnejše področje predstavlja enovitost uporabniške zgodbe, saj se osredotoča na eno glavno funkcionalnost. Prav tako je uporabljena razumljiva terminologija in standardna struktura uporabniške zgodbe.
+
+Kljub temu obstajajo možnosti za izboljšave, predvsem pri določanju merljivih sprejemnih kriterijev, opredelitvi podprtih merskih enot.
+
+Na splošno uporabniška zgodba predstavlja dobro osnovo za implementacijo, vendar so potrebne dodatne podrobnosti, da bo specifikacija bolj natančna, dosledna in v celoti preverljiva.
+
+Večino ugotovljenih pomanjkljivosti smo odpravili v nadaljevanju: merljive primere in robne primere smo zapisali v sprejemnih kriterijih AC-1 do AC-11 (npr. 200 g postane 400 g pri 8 porcijah, število porcij je omejeno na 1–50), omejitve (količina mora stati na začetku sestavine, enote se ne pretvarjajo) smo zapisali med znane omejitve, zahteve pa smo povezali z nalogami T1–T8 in GitHub Issues.
 ## 5. Naloge, ocene zahtevnosti in odgovorni Älani
 
 Ocene so doloÄene z metodo planning poker (enota: story points, Fibonaccijeva lestvica).
 
 | ID | Naloga | Odgovorni Älan | Ocena (SP) | GitHub Issue |
-|----|--------|----------------|-----------|--------------|
-| T1 | Backend: polje `porcije`, privzeta vrednost in validacija | AnÄ‘ela PavloviÄ‡ | 2 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/40 |
-| T2 | Backend: unit testi za Å¡tevilo porcij (`RecipePortionsTest`) | AnÄ‘ela PavloviÄ‡ | 3 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/41 |
-| T3 | Frontend: funkcije za preraÄun koliÄin (`scaleIngredients.js`) | Jovana Trajkova | 5 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/42 |
-| T4 | Frontend: unit testi preraÄuna (`npm test`) | Jovana Trajkova | 2 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/43 |
-| T5 | Frontend: komponenta `IngredientList` s Å¡tevcem porcij | Niki Polanec | 3 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/44 |
-| T6 | Frontend: polje "Å tevilo porcij" v obrazcu za recept | Niki Polanec | 2 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/45 |
-| T7 | Frontend: slogi (tudi temni naÄin) in roÄno preverjanje AC-1 do AC-11 | Jovana Trajkova | 3 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/46 |
-| T8 | Dokumentacija: `docs/scrum_v1.md`, EPIC ocena, README | AnÄ‘ela PavloviÄ‡ | 3 SP | https://github.com/jtrajkova11/AplikacijaRecepti/issues/47 |
+|----|--------|----------------|------------|--------------|
+| T1 | Backend: polje `porcije`, privzeta vrednost in validacija | AnÄ‘ela PavloviÄ‡ | 2 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/40 |
+| T2 | Backend: unit testi za Å¡tevilo porcij (`RecipePortionsTest`) | AnÄ‘ela PavloviÄ‡ | 3 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/41 |
+| T3 | Frontend: funkcije za preraÄun koliÄin (`scaleIngredients.js`) | Jovana Trajkova | 3 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/42 |
+| T4 | Frontend: unit testi preraÄuna (`npm test`) | Jovana Trajkova | 2 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/43 |
+| T5 | Frontend: komponenta `IngredientList` s Å¡tevcem porcij | Niki Polanec | 3 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/44 |
+| T6 | Frontend: polje "Å tevilo porcij" v obrazcu za recept | Niki Polanec | 2 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/45 |
+| T7 | Frontend: slogi (tudi temni naÄin) in roÄno preverjanje AC-1 do AC-11 | Jovana Trajkova | 3 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/46 |
+| T8 | Dokumentacija: `docs/scrum_v1.md`, EPIC ocena, README | AnÄ‘ela PavloviÄ‡ | 3 SP       | https://github.com/jtrajkova11/AplikacijaRecepti/issues/47 |
 
 ### Planning poker (glasovi Älanov)
 
 | ID | Jovana | Niki | AnÄ‘ela | Dogovorjena ocena |
-|----|--------|------|--------|-------------------|
-| T1 | [ ] | [ ] | [ ] | 2 SP |
-| T2 | [ ] | [ ] | [ ] | 3 SP |
-| T3 | [ ] | [ ] | [ ] | 5 SP |
-| T4 | [ ] | [ ] | [ ] | 2 SP |
-| T5 | [ ] | [ ] | [ ] | 3 SP |
-| T6 | [ ] | [ ] | [ ] | 2 SP |
-| T7 | [ ] | [ ] | [ ] | 3 SP |
-| T8 | [ ] | [ ] | [ ] | 3 SP |
+|----|--------|------|---------|-------------------|
+| T1 | 4      | 3    | 4       | 4 SP              |
+| T2 | 3      | 4    | 3       | 3 SP              |
+| T3 | 3      | 3    | 3       | 3 SP              |
+| T4 | 2      | 2    | 3       | 2 SP              |
+| T5 | 2      | 3    | 3       | 3 SP              |
+| T6 | 2      | 3    | 1       | 2 SP              |
+| T7 | 4      | 3    | 3       | 3 SP              |
+| T8 | 3      | 2    | 4       | 3 SP              |
 
 ## 6. Potek dela po Scrumu
 
-- **Product Owner / Scrum Master:** [vpiÅ¡ite]
+- **Product Owner / Scrum Master: Jovana Trajkova** 
 - **Tabla:** GitHub Project z stolpci Todo, In Progress (Doing) in Done; naloge se premikajo ob zaÄetku dela in po zakljuÄku.
 - **Definition of Done:** koda je v veji `feature/...`, unit testi uspeÅ¡no teÄejo, roÄno so preverjeni ustrezni sprejemni kriteriji, Pull Request je pregledan in zdruÅ¾en v `main`, issue je zaprt.
 - **Povezava commitov z issue-ji:** sporoÄila commitov vsebujejo Å¡tevilko issue-ja, npr. `Add porcije field to Recipe (#21)`.
-- **Dnevni sestanki (kratek zapis):** [datum â€“ kaj smo naredili, kaj bomo, ovire]
-- **Sprint review:** [kaj je bilo dokonÄano, ugotovitve]
-- **Sprint retrospektiva:** [kaj je Å¡lo dobro, kaj izboljÅ¡ati]
+## Dnevni sestanki (kratek zapis)
+
+**Nedelja, 13. 12. 2026**
+- **Kaj smo naredili:** Pregledali smo izbrano uporabniško zgodbo in določili glavne funkcionalnosti. Uporabniško zgodbo smo razdelili na manjše naloge in se dogovorili o prioritetah.
+- **Kaj bomo:** Začeli bomo z implementacijo funkcionalnosti za spreminjanje števila porcij in preračunavanje količin sestavin.
+- **Ovire:** Potrebno je bilo natančneje določiti način preračunavanja količin sestavin.
+
+**Ponedeljek, 14. 12. 2026**
+- **Kaj smo naredili:** Pregledali smo načrtovane naloge in začeli z implementacijo funkcionalnosti za prilagajanje količin sestavin glede na izbrano število porcij.
+- **Kaj bomo:** Nadaljevali bomo z implementacijo in preverili pravilnost izračunov.
+- **Ovire:** Pojavila so se vprašanja glede pravilnega prikaza količin pri različnih številih porcij.
+
+**Torek, 15. 12. 2026**
+- **Kaj smo naredili:** Nadaljevali smo z implementacijo, pregledali delovanje funkcionalnosti in pripravili testne primere za preverjanje preračunavanja sestavin.
+- **Kaj bomo:** Izvedli bomo teste, odpravili morebitne napake in preverili, ali so izpolnjeni sprejemni kriteriji.
+- **Ovire:** Preveriti je bilo treba tudi pravilnost preračunavanja pri povečanju in zmanjšanju števila porcij.
+
+**Četrtek, 17. 12. 2026**
+- **Kaj smo naredili:** Pregledali smo implementirano funkcionalnost, izvedli teste in preverili, ali deluje skladno s sprejemnimi kriteriji. Pregledali smo tudi opravljene naloge na GitHub agilni tabli.
+- **Kaj bomo:** Pripravili bomo končno različico funkcionalnosti in dokumentacijo ter posodobili stanje vseh nalog.
+- **Ovire:** Potrebno je bilo še preveriti vse scenarije uporabe in uskladiti končne spremembe.
+
+---
+
+## Sprint review
+
+Na sprint review sestanku smo pregledali implementirano funkcionalnost prilagajanja količin sestavin glede na število porcij. Preverili smo, ali se količine sestavin samodejno preračunajo ob spremembi števila porcij.
+
+Ugotovili smo, da je glavna funkcionalnost implementirana in da jo je mogoče preveriti s testnimi primeri. Pregledali smo tudi opravljene naloge in njihov status na GitHub agilni tabli.
+
+## Sprint retrospektiva
+
+**Kaj je šlo dobro:**
+- Uspešno smo razdelili uporabniško zgodbo na manjše naloge.
+- Člani ekipe so sodelovali pri načrtovanju in implementaciji.
+- Uporabili smo metodo Planning Poker za ocenjevanje zahtevnosti nalog.
+- Redno smo spremljali napredek na GitHub agilni tabli.
+- Uspelo nam je implementirati glavno funkcionalnost.
+
+**Kaj bi lahko izboljšali:**
+- Bolje bi lahko razporedili naloge med člane ekipe.
+- Že na začetku bi lahko natančneje določili vse robne primere.
+- Testiranje bi lahko začeli prej, vzporedno z implementacijo.
+- Komunikacijo in posodabljanje statusov nalog na GitHubu bi lahko izvajali še bolj redno.
+
+**Sklep:** Sprint je bil uspešen, saj smo napredovali pri implementaciji izbrane uporabniške zgodbe in pridobili izkušnje s praktično uporabo Scrum metodologije.
+
+
+
 
