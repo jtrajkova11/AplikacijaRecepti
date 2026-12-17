@@ -16,12 +16,11 @@ PROJECT_TITLE="Scrum – prilagoditev porcij (sprint 1)"
 DOC="docs/scrum_v1.md"
 
 JOVANA="jtrajkova11"
-NIKI="CHANGE_ME_NIKI"
-ANDJELA="CHANGE_ME_ANDJELA"
+NIKI="nikipolanec"
+ANDJELA="nedjalcar123"
 
 # Dogovorjene ocene (story points) po planning pokru: T1..T8
-declare -A EST=( [T1]="" [T2]="" [T3]="" [T4]="" [T5]="" [T6]="" [T7]="" [T8]="" )
-
+declare -A EST=( [T1]="2" [T2]="3" [T3]="5" [T4]="2" [T5]="3" [T6]="2" [T7]="3" [T8]="3" )
 for k in T1 T2 T3 T4 T5 T6 T7 T8; do
   if [[ -z "${EST[$k]}" ]]; then
     echo "Vpišite oceno za $k (planning poker) v skripti in zaženite znova."; exit 1
