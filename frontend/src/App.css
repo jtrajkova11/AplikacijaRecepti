@@ -680,3 +680,83 @@ footer {
     width: 100%;
     box-sizing: border-box;
 }
+
+/* ---------- Števec porcij (preračun količin) ---------- */
+
+.servings-scaler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 6px;
+}
+
+.servings-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.servings-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.servings-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.servings-input {
+    width: 52px;
+    height: 32px;
+    padding: 0 6px;
+    border: 1px solid var(--green-soft);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.servings-reset {
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.servings-error {
+    margin: 4px 0 8px;
+    color: #a63d3d;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.app.dark-mode .servings-label,
+.app.dark-mode .servings-reset {
+    color: #b9d3bd;
+}
+
+.app.dark-mode .servings-button {
+    color: #e6f0e7;
+    background: #35503b;
+}
+
+.app.dark-mode .servings-input {
+    color: #f1f5f1;
+    background: #1f2a22;
+    border-color: #35503b;
+}
+
+.app.dark-mode .servings-error {
+    color: #f0a3a3;
+}

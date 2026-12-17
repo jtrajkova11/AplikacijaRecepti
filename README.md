@@ -662,3 +662,9 @@ V okviru osme vaje so bile implementirane in nadgrajene naslednje funkcionalnost
 Podrobnejši opis uporabniških zgodb, kriterijev sprejemljivosti in implementiranih funkcionalnosti je na voljo v dokumentaciji:
 
 [Uporabniške zgodbe – vaja 8](docs/vaja8/user-stories_v2.md)
+
+## 13. Planiranje razvoja po Scrumu (vaja 10)
+
+Izbrana uporabniška zgodba: prilagoditev količin sestavin glede na število porcij. Zgodba, sprejemni kriteriji, ocena specifikacije po modelu EPIC, naloge z ocenami in odgovornimi člani so v dokumentu:
+
+[Scrum – 1. sprint (vaja 10)](docs/vaja10/scrum_v1.md)
