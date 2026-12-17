@@ -667,4 +667,4 @@ Podrobnejši opis uporabniških zgodb, kriterijev sprejemljivosti in implementir
 
 Izbrana uporabniška zgodba: prilagoditev količin sestavin glede na število porcij. Zgodba, sprejemni kriteriji, ocena specifikacije po modelu EPIC, naloge z ocenami in odgovornimi člani so v dokumentu:
 
-[Scrum – 1. sprint (vaja 10)](docs/vaja10/scrum_v1.md)
+[Scrum – 1. sprint (vaja 10)](docs/scrum_v1.md)
